@@ -1,0 +1,33 @@
+<div class="main-container">
+  <div class="login-card">
+    <img src="assets/images/logo.png" alt="ACTIA Logo" class="logo mb-4">
+    <h1 class="login-title">Authentification</h1>
+
+    <!-- Message d'erreur -->
+    <div class="alert alert-danger" *ngIf="invalidLogin">{{ errorMessage }}</div>
+
+    <form class="login-form">
+      <!-- Username -->
+      <div class="input-group">
+        <label for="username">Nom d'utilisateur</label>
+        <input type="text" id="username" [(ngModel)]="username" placeholder="Nom d'utilisateur" name="username" required>
+      </div>
+
+      <!-- Password -->
+      <div class="input-group">
+        <label for="password">Mot de passe</label>
+        <div class="password-wrapper">
+          <input [type]="showPassword ? 'text' : 'password'" [(ngModel)]="password" id="password" placeholder="Mot de passe" name="password" required>
+          <span class="password-toggle" (click)="togglePassword()">
+            <i class="bi" [ngClass]="showPassword ? 'bi-eye-slash' : 'bi-eye'"></i>
+          </span>
+        </div>
+      </div>
+
+      <!-- Bouton Login -->
+      <button (click)="checkLogin()" class="btn-login" type="submit">Se connecter</button>
+    </form>
+
+    <a href="#" class="forgot-password-link">Mot de passe oublié ?</a>
+  </div>
+</div>

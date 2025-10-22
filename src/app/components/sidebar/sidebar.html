@@ -1,0 +1,72 @@
+<nav class="sidebar-nav">
+   <div class="user-info">
+    <img src="assets/images/default-profile1.png" alt="Avatar de l'utilisateur" class="user-avatar">
+    <div class="user-details">
+      <h4>{{ firstName }} {{ lastName }}</h4> 
+      <span>{{ userPosition }}</span> 
+    </div>
+  </div>
+    <ng-container *ngIf="isAdmin()">
+      <li class="nav-title">Gestion (ADMIN)</li>
+      <li class="nav-item">
+        <a routerLink="/functions" class="nav-link">
+          <i class="fas fa-sitemap"></i>
+          Fonctions & Postes
+        </a>
+      </li>
+      <li class="nav-item">
+        <a routerLink="/competencies" class="nav-link">
+          <i class="fas fa-tasks"></i>
+          Compétences
+        </a>
+      </li>
+      <li class="nav-item">
+        <a routerLink="/evaluations" class="nav-link">
+          <i class="fas fa-chart-bar"></i>
+          Évaluations
+        </a>
+      </li>
+      <li class="nav-item">
+        <a routerLink="/reports" class="nav-link">
+          <i class="fas fa-file-alt"></i>
+          Rapports
+        </a>
+      </li>
+      <li class="nav-item">
+        <a routerLink="/trainings" class="nav-link">
+          <i class="fas fa-graduation-cap"></i>
+          Formations
+        </a>
+      </li>
+    </ng-container>
+
+    <ng-container *ngIf="isUser()">
+      <li class="nav-title">Mon Profil (USER)</li>
+      <li class="nav-item">
+        <a routerLink="/my-evaluations" class="nav-link">
+          <i class="fas fa-award"></i>
+          Mes évaluations
+        </a>
+      </li>
+      <li class="nav-item">
+        <a routerLink="/my-trainings" class="nav-link">
+          <i class="fas fa-chalkboard-teacher"></i>
+          Mes formations
+        </a>
+      </li>
+    </ng-container>
+    
+    <li class="nav-title">Général</li>
+    <li class="nav-item">
+      <a routerLink="/home" class="nav-link">
+        <i class="fas fa-home"></i>
+        Accueil
+      </a>
+    </li>
+    <li class="nav-item">
+      <a routerLink="/profile" class="nav-link">
+        <i class="fas fa-user-circle"></i>
+        Mon Profil
+      </a>
+    </li>
+</nav>

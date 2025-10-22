@@ -1,0 +1,65 @@
+<div class="user-details-container">
+  <header class="card-header-with-back">
+    <button (click)="goBack()" class="back-button">
+      <i class="fas fa-arrow-left"></i>
+    </button>
+  </header>
+  <div class="user-details-card">
+    <ng-container *ngIf="user | async as tempUser">
+      <div class="profile-header">
+        <img [src]="tempUser?.photoUrl || 'assets/images/default-profile.png'" alt="Photo de profil" class="user-photo">
+        <div class="user-info-text">
+          <h1 class="user-name">{{ tempUser?.firstName }} {{ tempUser?.lastName }}</h1>
+          <p class="user-position">{{ tempUser?.position }}</p>
+        </div>
+      </div>
+
+      <div class="details-body">
+        <div class="section">
+          <h2 class="section-title">Informations de contact</h2>
+          <div class="detail-grid">
+            <div class="detail-item">
+              <i class="fas fa-envelope detail-icon"></i>
+              <span class="detail-value">{{ tempUser?.email }}</span>
+            </div>
+            <div class="detail-item">
+              <i class="fas fa-phone-alt detail-icon"></i>
+              <span class="detail-value">{{ tempUser?.phoneNumber }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">Informations professionnelles</h2>
+          <div class="detail-grid">
+            <div class="detail-item">
+              <i class="fas fa-user-tie detail-icon"></i>
+              <span class="detail-label">Manager :</span>
+              <span class="detail-value">{{ tempUser?.manager ? tempUser?.manager?.firstName + ' ' + tempUser?.manager?.lastName : 'N/A' }}</span>
+            </div>
+            <div class="detail-item">
+              <i class="fas fa-id-badge detail-icon"></i>
+              <span class="detail-label">Poste :</span>
+              <span class="detail-value">{{ tempUser?.position }}</span>
+            </div>
+            <div class="detail-item">
+              <i class="fas fa-building detail-icon"></i>
+              <span class="detail-label">Entreprise :</span>
+              <span class="detail-value">{{ tempUser?.companyName }}</span>
+            </div>
+            <div class="detail-item">
+              <i class="fas fa-star-half-alt detail-icon"></i>
+              <span class="detail-label">Grade :</span>
+              <span class="detail-value">{{ tempUser?.grade }}</span>
+            </div>
+            <div class="detail-item">
+              <i class="fas fa-calendar-alt detail-icon"></i>
+              <span class="detail-label">Date d'embauche :</span>
+              <span class="detail-value">{{ tempUser?.hireDate | date:'longDate' }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+</div>

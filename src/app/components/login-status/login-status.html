@@ -1,0 +1,13 @@
+<div class="login-status-header">
+  <div *ngIf="loginService.isUserLoggedIn()" class="login-status-user-info">
+    Bienvenue, {{ userEmail }}!
+  </div>
+
+  <button *ngIf="!loginService.isUserLoggedIn()" routerLink="/login" class="security-btn icon-btn">
+    <i class="fas fa-sign-in-alt"></i> Login
+  </button>
+
+  <button *ngIf="loginService.isUserLoggedIn()" routerLink="/login" class="security-btn icon-btn">
+    <i class="fas fa-sign-out-alt"></i> Logout
+  </button>
+</div>

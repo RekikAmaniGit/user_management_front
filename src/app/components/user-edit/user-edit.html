@@ -1,0 +1,277 @@
+<div class="user-details-container">
+    <div class="user-details-card">
+        <button class="back-button" (click)="goBack()" title="Retour à la liste des utilisateurs">
+            <i class="fas fa-arrow-left"></i>
+        </button>
+
+        <h2 class="form-title">Mise à jour de l'utilisateur</h2>
+
+        <ng-container *ngIf="user | async as user">
+            <div class="profile-header">
+                <img
+                    [src]="photoPreviewUrl
+                        ? photoPreviewUrl
+                        : (photoUrl || 'assets/images/default-profile.png')"
+                    class="user-photo"
+                    alt="Photo de profil"
+                >
+                <div>
+                    <h3 class="user-name">{{ firstName }} {{ lastName }}</h3>
+                    <p class="user-position">{{ position || 'Non spécifié' }}</p>
+                </div>
+            </div>
+
+            <div class="details-body">
+
+                <div class="section">
+                    <h4 class="section-title"><i class="fas fa-address-card section-icon"></i> Informations Personnelles & Contact</h4>
+                    <div class="detail-grid">
+                        <div class="form-group-item">
+                            <label for="firstName">Prénom</label>
+                            <input type="text" [(ngModel)]="firstName" name="firstName" class="form-control" id="firstName" placeholder="Entrez le prénom">
+                        </div>
+                        <div class="form-group-item">
+                            <label for="lastName">Nom</label>
+                            <input type="text" [(ngModel)]="lastName" name="lastName" class="form-control" id="lastName" placeholder="Entrez le nom">
+                        </div>
+                        <div class="form-group-item">
+                            <label for="username">Nom d'utilisateur</label>
+                            <input type="text" [(ngModel)]="username" name="username" class="form-control" id="username" placeholder="Choisissez un nom d'utilisateur">
+                        </div>
+                        <div class="form-group-item">
+                            <label for="email">Email</label>
+                            <input type="email" [(ngModel)]="email" name="email" class="form-control" id="email" placeholder="Entrez l'adresse email">
+                        </div>
+                        <div class="form-group-item">
+                            <label for="phoneNumber">Numéro de téléphone</label>
+                            <input type="tel" [(ngModel)]="phoneNumber" name="phoneNumber" class="form-control" id="phoneNumber" placeholder="+33 1 23 45 67 89">
+                        </div>
+                        <div class="form-group-item">
+                            <label for="country">Pays</label>
+                            <input type="text" [(ngModel)]="country" name="country" class="form-control" id="country" placeholder="Ex: France">
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="section-divider">
+
+                <div class="section">
+                    <h4 class="section-title"><i class="fas fa-briefcase section-icon"></i> Informations Professionnelles</h4>
+                    <div class="detail-grid">
+                        <div class="form-group-item">
+                            <label for="companyName">Nom de l'entreprise</label>
+                            <input type="text" [(ngModel)]="companyName" name="companyName" class="form-control" id="companyName" placeholder="Entrez le nom de l'entreprise">
+                        </div>
+                        <div class="form-group-item">
+                            <label for="position">Poste</label>
+                            <input type="text" [(ngModel)]="position" name="position" class="form-control" id="position" placeholder="Ex: Développeur Senior">
+                        </div>
+                        <div class="form-group-item">
+                            <label for="grade">Grade</label>
+
+<p-select [options]="gradesList" [(ngModel)]="grade" [checkmark]="true" optionLabel="name" [showClear]="true" placeholder="Select a City" class="w-full md:w-56" />                      </div>
+                        <div class="form-group-item">
+                            <label for="hireDate">Date d'embauche</label>
+                            <input type="date" [(ngModel)]="hireDate" name="hireDate" class="form-control" id="hireDate">
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="section-divider">
+
+                <div class="section role-management-section">
+                    <h4 class="section-title"><i class="fas fa-users-cog section-icon"></i> Gestion & Rôles</h4>
+                    <div class="detail-grid">
+                        <div class="form-group-item">
+                            <label for="managerId">Manager</label>
+                            <select [(ngModel)]="managerId" name="managerId" class="form-control" id="managerId">
+                                <option [ngValue]="null">--- Aucun Manager ---</option>
+                                <option *ngFor="let manager of availableManagers" [ngValue]="manager.id">
+                                    {{ manager.firstName }} {{ manager.lastName }}
+                                </option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="roles-permissions-group full-width">
+                        <div class="form-group-item">
+                            <label for="rolesInput">Rôles attribués</label>
+                            <div class="roles-chips-container">
+                                <span *ngIf="roles.length === 0" class="no-roles-msg">Aucun rôle attribué.</span>
+                                <span
+                                    *ngFor="let role of roles"
+                                    class="role-chip"
+                                    [ngClass]="role | lowercase"
+                                >
+                                    {{ role }}
+                                    <button (click)="removeRole(role)" class="remove-chip-btn" title="Supprimer le rôle">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="roles-add-and-view-container">
+                            <div class="add-role-box">
+                                <label for="newRoleInput" class="small-label">Ajouter un rôle</label>
+                                <div class="add-role-input-group">
+                                    <select
+                                        [(ngModel)]="newRoleInput"
+                                        name="newRoleInput"
+                                        (change)="updateRolePermissionsDisplay(newRoleInput)"
+                                        class="form-control"
+                                        id="newRoleInput"
+                                        title="Sélectionnez un rôle à ajouter"
+                                    >
+                                        <option [ngValue]="''" disabled>-- Sélectionner un rôle --</option>
+                                        <option
+                                            *ngFor="let role of getAvailableRoles()"
+                                            [value]="role"
+                                        >
+                                            {{ role }}
+                                        </option>
+                                    </select>
+                                    <button
+                                        (click)="addRole($event)"
+                                        [disabled]="!newRoleInput || roles.includes(newRoleInput)"
+                                        class="btn add-role-btn"
+                                        title="Ajouter le rôle sélectionné"
+                                    >
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                </div>
+                                <small class="form-text text-muted">Ajoutez un rôle à l'utilisateur.</small>
+                            </div>
+
+                            <div class="permissions-viewer-box">
+                                <h5 class="permissions-title">Permissions du rôle **{{ selectedRoleForPermissions || '...' }}**</h5>
+                                <div class="permissions-list-scroll">
+                                    <div class="permissions-list">
+                                        <span *ngIf="currentSelectedRolePermissions.length === 0" class="no-permissions-msg">Ce rôle n'a pas de permissions définies.</span>
+                                        <span *ngFor="let permission of currentSelectedRolePermissions" class="permission-tag">
+                                            <i class="fas fa-lock"></i> {{ permission }}
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="section-divider">
+
+                <div class="section account-management-section">
+                    <h4 class="section-title"><i class="fas fa-toggle-on section-icon"></i> Gestion du Compte</h4>
+                    <div class="detail-grid">
+                        <div class="form-group-item full-width">
+                            <label class="toggle-label">Statut du Compte</label>
+                            
+                            <div class="account-status-buttons">
+                                <button 
+                                    type="button" 
+                                    class="btn btn-danger status-button" 
+                                    [disabled]="!isActive"
+                                    (click)="toggleUserStatus(false)"
+                                >
+                                    <i class="fas fa-times"></i> DÉSACTIVÉ
+                                </button>
+                                
+                                <button 
+                                    type="button" 
+                                    class="btn btn-success status-button" 
+                                    [disabled]="isActive"
+                                    (click)="toggleUserStatus(true)"
+                                >
+                                    <i class="fas fa-user-check"></i> Activer le compte
+                                </button>
+                            </div>
+
+                            <span class="current-status-message">
+                                Compte est actuellement : 
+                                <span [ngClass]="isActive ? 'active-status text-success' : 'inactive-status text-danger'">
+                                    {{ isActive ? 'ACTIF' : 'DÉSACTIVÉ' }}
+                                </span>
+                            </span>
+                            <small class="form-text text-muted">Contrôle l'accès de l'utilisateur au système.</small>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="section-divider">
+
+                <div class="section">
+                    <h4 class="section-title">Photo de Profil</h4>
+                    <div class="photo-upload-container">
+                        <div class="current-photo-preview">
+                            <img 
+                                [src]="photoPreviewUrl 
+                                    ? photoPreviewUrl 
+                                    : (photoUrl || 'assets/images/default-profile.png')"
+                                class="preview-img" 
+                                alt="Aperçu de la photo de profil"
+                            >
+                        </div>
+
+                        <div class="upload-controls">
+                            <p class="file-status-info">
+                                <i class="fas fa-upload"></i> 
+                                <span *ngIf="isFileSelected && selectedFile">
+                                    Fichier prêt : **{{ selectedFile.name }}**
+                                </span>
+                                <span *ngIf="!isFileSelected">
+                                    Fichier actuel : <span class="current-url">{{ photoUrl || 'default-profile.png' }}</span>
+                                </span>
+                            </p>
+
+                            <input 
+                                type="file" 
+                                class="hidden-file-input" 
+                                id="fileInput" 
+                                #fileInput
+                                (change)="onFileSelected($event)" 
+                                accept="image/*"
+                            >
+
+                            <button 
+                                type="button" 
+                                class="btn btn-info upload-btn" 
+                                (click)="fileInput.click()"
+                            >
+                                <i class="fas fa-camera"></i> {{ isFileSelected ? 'Changer la photo' : 'Sélectionner une photo' }}
+                            </button>
+                            
+                            <button 
+                                type="button" 
+                                class="btn btn-danger cancel-btn" 
+                                *ngIf="isFileSelected" 
+                                (click)="cancelFileSelection()"
+                            >
+                                <i class="fas fa-undo"></i> Annuler
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="section-divider">
+
+                <div class="section read-only-id">
+                    <h4 class="section-title"><i class="fas fa-fingerprint section-icon"></i> ID Système (Lecture Seule)</h4>
+                    <div class="detail-grid">
+                        <div class="form-group-item">
+                            <label for="idUser">ID Utilisateur</label>
+                            <input type="text" class="form-control read-only-input" [ngModel]="idUser" id="idUser" name="idUserDisplay" disabled>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button class="btn btn-success primary-action-btn" (click)="updateUser()">
+                        <i class="fas fa-save"></i> Enregistrer les modifications
+                    </button>
+                </div>
+
+            </div>
+        </ng-container>
+
+    </div>
+</div>

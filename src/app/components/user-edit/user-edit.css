@@ -1,0 +1,1092 @@
+/* Importez edit.css ou assurez-vous que les classes sont disponibles */
+
+/* --- Conteneur Principal --- */
+.user-details-container {
+  /* Garde la mise en page centrée du edit.css */
+  width: 100%;
+  max-width: 900px; /* Légèrement plus large pour les formulaires */
+  margin: 100px auto 40px auto; 
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+  background-color: #f4f7f6;
+}
+
+/* --- Carte de Formulaire --- */
+.user-details-card {
+  /* Utilise les styles de carte de edit.css */
+  background-color: #ffffff;
+  position: relative;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  padding: 30px;
+  width: 100%;
+  max-width: 800px;
+}
+
+/* --- Titre et Bouton de Retour --- */
+.back-button {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: none;
+    border: none;
+    color: #20c997;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.back-button:hover {
+    color: #00b377;
+}
+
+.form-title {
+  /* Style pour le titre principal */
+  font-size: 2.2rem;
+  font-weight: 700;
+  text-align: center;
+  color: #333;
+  color: #333;
+  margin-bottom: 30px;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 10px;
+}
+
+/* --- En-tête du Profil (Photo/Nom) --- */
+.profile-header {
+  /* Utilise et modifie le profile-header de edit.css */
+  display: flex;
+  align-items: center;
+  padding-bottom: 25px;
+  border-bottom: 1px solid #e0e6ed;
+  margin-bottom: 30px;
+  padding: 15px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+}
+
+.user-photo {
+  /* Utilise les styles de user-photo de edit.css */
+  border: 3px solid #00ae4e;
+  margin-right: 25px;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: scale-down;
+  margin-right: 20px;
+}
+
+.user-name {
+  margin: 0;
+  font-size: 1.5rem;
+  color: #333;
+}
+
+.user-position {
+  font-size: 1rem;
+  color: #6c757d;
+  font-style: italic;
+}
+
+/* --- Sections et Grille de Détails --- */
+.section {
+  margin-bottom: 40px;
+}
+
+.section-title {
+  /* Utilise les styles de section-title de edit.css */
+  color: #00ae4e;
+  margin-bottom: 15px;
+  font-size: 1.2rem;
+}
+
+.detail-grid {
+  /* Ajustement pour le formulaire: 2 colonnes par défaut */
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); /* Plus grand pour les champs de formulaire */
+  gap: 30px 25px;
+}
+
+/* Champ prenant toute la largeur de la grille */
+.full-width {
+  grid-column: 1 / -1;
+}
+
+/* --- Style des Champs de Formulaire --- */
+.form-group-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group-item label {
+  font-weight: 600;
+  color: #555;
+  margin-bottom: 5px;
+  font-size: 0.95rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-control {
+  /* Styles pour l'input */
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #dcdcdc;
+  border-radius: 8px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  background-color: #fcfcfc;
+  color: #333;
+  font-size: 1rem;
+}
+
+.form-control:focus {
+  border-color: #00ae4e;
+  box-shadow: 0 0 0 3px rgba(0, 174, 78, 0.2);
+  background-color: #ffffff;
+  padding: 10px;
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  width: 100%;
+  box-sizing: border-box; /* S'assure que padding et border sont inclus dans la largeur */
+
+
+    outline: 0;
+
+}
+
+/* Input désactivé (ID) */
+.read-only-input {
+    background-color: #eef2f5 !important;
+    cursor: not-allowed;
+    border-style: dashed;
+    color: #6c757d;
+}
+
+/* Séparateur */
+.section-divider {
+  border: 0;
+  height: 1px;
+  background-color: #e0e6ed;
+  background-image: linear-gradient(to right, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0));
+  margin: 25px 0;
+}
+
+/* --- Bouton d'Action --- */
+.form-actions {
+  margin-top: 30px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.primary-action-btn {
+  /* Réutilise btn-success mais applique un style plus moderne */
+  background: linear-gradient(to right, #00ae4e, #18754a) !important;
+  border: none !important;
+  color: white;
+  font-size: 1.1rem;
+  font-weight: 600;
+  box-shadow: 0 4px 15px rgba(0, 174, 78, 0.4);
+  padding: 10px 20px;
+  border-radius: 8px;
+  transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.primary-action-btn i {
+    margin-right: 8px;
+}
+
+.primary-action-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 174, 78, 0.6);
+}
+
+/* --- Responsive pour les petits écrans --- */
+@media (max-width: 768px) {
+  .user-details-card {
+    padding: 25px;
+  }
+
+  .form-title {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+  }
+
+  .profile-header {
+    /* Utilise les styles de profile-header responsifs de edit.css */
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .user-photo {
+    margin-right: 0;
+    margin-bottom: 15px;
+  }
+
+  .user-name {
+    font-size: 1.6rem;
+  }
+
+  .user-position {
+    font-size: 0.9rem;
+  }
+
+  .detail-grid {
+    /* Une seule colonne sur mobile */
+    gap: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+
+  }
+  
+  .primary-action-btn {
+    width: 100%;
+    padding: 15px 30px;
+    font-size: 1rem;
+  }
+
+  .form-actions {
+    justify-content: center;
+  }
+}
+
+/* --- Style des roles --- */
+.roles-chips-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    background-color: #f8f9fa;
+    margin-bottom: 10px;
+    min-height: 40px; /* Assure un minimum de hauteur même sans rôles */
+}
+
+.role-chip {
+    display: inline-flex;
+    align-items: center;
+    background-color: #1bb568;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: default;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.remove-chip-btn {
+    background: none;
+    border: none;
+    color: white;
+    margin-left: 8px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+}
+
+.remove-chip-btn:hover {
+    opacity: 1;
+}
+
+.add-role-input-group {
+    display: flex;
+    gap: 5px;
+    margin-top: 5px;
+}
+
+.add-role-input-group .form-control {
+    flex-grow: 1;
+}
+
+.add-role-btn {
+    flex-shrink: 0;
+    background-color: #28a745;
+    border-color: #28a745;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+}
+
+.add-role-btn:hover {
+    background-color: #1e7e34;
+    border-color: #1c7430;
+}
+
+.form-text.text-muted {
+    font-size: 0.8rem;
+    color: #6c757d;
+    margin-top: 5px;
+}
+
+/* --- STYLES D'UPLOAD DE PHOTO --- */
+
+.upload-section {
+   /* Assurez-vous que la section d'upload est bien séparée */
+   margin-top: 20px;
+}
+
+.photo-upload-container {
+   display: flex;
+   align-items: flex-start; /* Aligner en haut pour le texte */
+   gap: 20px;
+   padding: 15px;
+   border: 1px dashed #ced4da; /* Bordure discrète */
+   border-radius: 8px;
+   background-color: #fcfcfc;
+}
+
+.current-photo-preview {
+   /* Le cercle de prévisualisation */
+   flex-shrink: 0; /* Ne pas le laisser se réduire */
+   width: 100px;
+   height: 100px;
+   border-radius: 50%;
+   overflow: hidden;
+   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+   border: 3px solid #00ae4e; /* Le bord vert de votre design */
+}
+
+.preview-img {
+   width: 100%;
+   height: 100%;
+   object-fit: cover; /* S'assurer que la photo remplit le cercle */
+}
+
+.upload-controls {
+   display: flex;
+   flex-direction: column;
+   justify-content: center;
+   flex-grow: 1;
+}
+
+/* Masquer l'input de fichier par défaut */
+.hidden-file-input {
+   display: none; 
+}
+
+.upload-btn {
+   /* Style pour le bouton d'action principal */
+   background-color: #00ae4e;
+   color: white;
+   border: none;
+   padding: 8px 15px;
+   border-radius: 6px;
+   font-weight: 600;
+   transition: background-color 0.2s;
+   max-width: 250px; /* Limiter la taille du bouton */
+   margin-bottom: 5px;
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+}
+
+.upload-btn i {
+   margin-right: 8px;
+}
+
+.upload-btn:hover {
+   background-color: #008080;
+}
+
+.cancel-btn {
+      /* Style pour le bouton d'annulation */
+      background-color: #dc3545; /* Rouge pour l'annulation */
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 6px;
+      font-weight: 600;
+      transition: background-color 0.2s;
+      max-width: 250px;
+      margin-top: 5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+}
+
+.cancel-btn:hover {
+      background-color: #c82333;
+}
+
+.file-name-info {
+      font-size: 0.85rem;
+      margin-top: 5px;
+      margin-bottom: 10px;
+}
+
+.text-success {
+      color: #28a745; /* Vert pour le statut OK */
+      font-weight: 500;
+}
+
+.text-muted {
+color: #6c757d;
+}
+
+/* Responsive adjustment for small screens */
+@media (max-width: 576px) {
+   .photo-upload-container {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+   }
+   
+   .upload-btn, .cancel-btn {
+      width: 100%; 
+      max-width: none;
+   }
+}
+
+/* ---------------------------------------------------- */
+/* --- Styles Modernisés pour la Mise à Jour Utilisateur --- */
+/* ---------------------------------------------------- */
+
+:host {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    background-color: #f4f7f6;
+    padding: 20px 0;
+}
+
+/* --- Conteneur Principal --- */
+.user-details-container {
+    width: 100%;
+    max-width: 950px;
+
+}
+
+/* --- Carte de Formulaire --- */
+.user-details-card {
+    background-color: #ffffff;
+    position: relative;
+    border-radius: 16px;
+    /* Ombre plus douce et plus profonde */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    padding: 40px;
+    width: 100%;
+}
+
+/* --- Titre et Bouton de Retour --- */
+.back-button {
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    background: none;
+    border: none;
+    color: #1abc9c; /* Couleur d'accentuation */
+    font-size: 1.6rem;
+    cursor: pointer;
+    transition: color 0.2s, transform 0.2s;
+}
+
+.back-button:hover {
+    color: #008080;
+    transform: translateX(-3px);
+}
+
+.form-title {
+    font-size: 2rem;
+    font-weight: 800;
+    text-align: center;
+    color: #333;
+    margin-bottom: 35px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid #f0f0f0;
+}
+
+/* --- En-tête du Profil (Photo/Nom) --- */
+.profile-header {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #e0e6ed;
+    margin-bottom: 30px;
+    background-color: #f8f9fa;
+    border-radius: 12px;
+}
+
+.user-photo {
+    border: 4px solid #1abc9c; /* Bordure d'accentuation */
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 25px;
+    box-shadow: 0 0 0 4px rgba(26, 188, 156, 0.2); /* Halo subtil */
+}
+
+.user-name {
+    margin: 0;
+    font-size: 1.8rem;
+    color: #333;
+    font-weight: 700;
+}
+
+.user-position {
+    font-size: 1rem;
+    color: #6c757d;
+    font-style: italic;
+    margin-top: 5px;
+}
+
+/* --- Sections et Grille de Détails --- */
+.section {
+    margin-bottom: 30px;
+}
+
+.section-title {
+    color: #1abc9c;
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    border-left: 4px solid #1abc9c;
+    padding-left: 10px;
+}
+
+.section-icon {
+    margin-right: 10px;
+    color: #008080;
+}
+
+.detail-grid {
+    display: grid;
+    /* 2 colonnes sur desktop, 1 pour les champs longs sur mobile */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+/* Séparateur */
+.section-divider {
+    border: 0;
+    height: 1px;
+    background-color: #e0e6ed;
+    margin: 35px 0;
+}
+
+/* --- Style des Champs de Formulaire --- */
+.form-group-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group-item label {
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #dcdcdc;
+    border-radius: 8px;
+    transition: border-color 0.3s, box-shadow 0.3s, background-color 0.3s;
+    background-color: #fcfcfc;
+    color: #333;
+    font-size: 1rem;
+}
+
+.form-control::placeholder {
+    color: #b0b0b0;
+}
+
+.form-control:focus {
+    border-color: #1abc9c;
+    box-shadow: 0 0 0 4px rgba(26, 188, 156, 0.2);
+    background-color: #ffffff;
+    outline: 0;
+}
+
+/* Input désactivé (ID) */
+.read-only-input {
+    background-color: #eef2f5 !important;
+    cursor: default;
+    border-style: solid;
+    border-color: #dcdcdc;
+    color: #6c757d;
+}
+
+/* --- Bouton d'Action --- */
+.form-actions {
+    margin-top: 40px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.primary-action-btn {
+    background: linear-gradient(to right, #1abc9c, #148f77);
+    border: none;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 600;
+    box-shadow: 0 4px 20px rgba(26, 188, 156, 0.4);
+    padding: 12px 25px;
+    border-radius: 10px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-transform: uppercase;
+}
+
+.primary-action-btn i {
+    margin-right: 10px;
+}
+
+.primary-action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(26, 188, 156, 0.6);
+}
+
+/* --- Gestion des Rôles et Permissions --- */
+.roles-permissions-group {
+    grid-column: 1 / -1; /* Prend toute la largeur */
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.roles-chips-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid #e0e6ed;
+    border-radius: 8px;
+    background-color: #ffffff;
+    min-height: 50px;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.no-roles-msg {
+    color: #999;
+    font-style: italic;
+    align-self: center;
+}
+
+.role-chip {
+    display: inline-flex;
+    align-items: center;
+    background-color: #1abc9c;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 25px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Exemples de couleurs de rôles (optionnel) */
+.role-chip.admin { background-color: #dc3545; }
+.role-chip.editor { background-color: #ffc107; color: #333;}
+.role-chip.viewer { background-color: #007bff; }
+
+.remove-chip-btn {
+    background: none;
+    border: none;
+    color: white;
+    margin-left: 8px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    opacity: 0.9;
+    transition: opacity 0.2s;
+}
+
+.remove-chip-btn:hover {
+    opacity: 1;
+    transform: rotate(90deg);
+}
+
+.roles-add-and-view-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.add-role-box {
+    padding: 15px;
+    border: 1px solid #e0e6ed;
+    border-radius: 8px;
+    background-color: #fcfcfc;
+}
+
+.small-label {
+    font-size: 0.85rem;
+    color: #6c757d;
+    font-weight: normal;
+    margin-bottom: 5px;
+}
+
+.add-role-input-group {
+    display: flex;
+    gap: 8px;
+    margin-top: 5px;
+}
+
+.add-role-btn {
+    flex-shrink: 0;
+    background-color: #28a745;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 8px;
+    transition: background-color 0.2s;
+}
+
+.add-role-btn:disabled {
+    background-color: #a5d8b7;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.permissions-viewer-box {
+    border: 1px solid #dcdcdc;
+    border-radius: 8px;
+    padding: 15px;
+    background-color: #ffffff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.permissions-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1abc9c;
+    margin-bottom: 10px;
+    border-bottom: 1px dashed #eee;
+    padding-bottom: 5px;
+}
+
+.permissions-list-scroll {
+    max-height: 150px; /* Limite de hauteur pour le scroll */
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+.permissions-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.no-permissions-msg {
+    color: #999;
+    font-style: italic;
+    font-size: 0.9rem;
+}
+
+.permission-tag {
+    background-color: #e9f5ff;
+    color: #007bff;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.permission-tag i {
+    margin-right: 5px;
+}
+
+/* --- Upload de Photo --- */
+
+.photo-upload-container {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    padding: 20px;
+    border: 2px dashed #dcdcdc;
+    border-radius: 12px;
+    background-color: #fcfcfc;
+}
+
+.current-photo-preview {
+    flex-shrink: 0;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    border: 5px solid #1abc9c;
+}
+
+.preview-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.upload-controls {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.file-status-info {
+    font-size: 0.9rem;
+    color: #6c757d;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+}
+
+.file-status-info i {
+    margin-right: 8px;
+    color: #1abc9c;
+}
+
+.current-url {
+    font-weight: 500;
+    color: #333;
+}
+
+.hidden-file-input {
+    display: none;
+}
+
+.upload-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.upload-btn {
+    background-color: #1abc9c;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background-color 0.2s;
+    display: inline-flex;
+    align-items: center;
+}
+
+.upload-btn i, .cancel-btn i {
+    margin-right: 8px;
+}
+
+.upload-btn:hover {
+    background-color: #008080;
+}
+
+.cancel-btn {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background-color 0.2s;
+    display: inline-flex;
+    align-items: center;
+}
+
+.cancel-btn:hover {
+    background-color: #c82333;
+}
+
+/* --- Responsive pour les petits écrans --- */
+@media (max-width: 992px) {
+    .user-details-card {
+        padding: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .user-details-card {
+        padding: 20px;
+        margin: 20px auto;
+    }
+
+    .form-title {
+        font-size: 1.6rem;
+        margin-bottom: 25px;
+    }
+
+    .profile-header {
+        flex-direction: column;
+        text-align: center;
+        padding: 15px;
+    }
+
+    .user-photo {
+        margin-right: 0;
+        margin-bottom: 15px;
+    }
+
+    .user-name {
+        font-size: 1.4rem;
+    }
+
+    .detail-grid {
+        /* Une seule colonne sur mobile pour tous les champs */
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .roles-add-and-view-container {
+        /* Les sections de rôle et de permissions passent en colonne */
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .photo-upload-container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 20px;
+    }
+
+    .upload-controls {
+        align-items: center;
+    }
+
+    .upload-buttons {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .upload-btn, .cancel-btn {
+        flex-grow: 1;
+        justify-content: center;
+    }
+
+    .form-actions {
+        justify-content: center;
+    }
+
+    .primary-action-btn {
+        width: 100%;
+    }
+}
+
+
+/* --- Nouveaux Styles pour le Toggle Switch de Statut --- */
+
+/* Conteneur pour centrer la bascule et le texte */
+.status-toggle-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px;
+    border: 1px solid #e0e6ed;
+    border-radius: 8px;
+    background-color: #fcfcfc;
+}
+
+.toggle-switch-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; /* Aligne à gauche */
+    margin-bottom: 5px;
+}
+
+/* Cache l'input natif */
+.toggle-input {
+    display: none;
+}
+
+/* Le bouton de bascule (le label) */
+.toggle-label-button {
+    display: block;
+    cursor: pointer;
+    width: 130px; /* Largeur totale du switch */
+    height: 40px; /* Hauteur de la bascule */
+    background-color: #e9ecef; /* Couleur de fond par défaut (gris clair) */
+    border-radius: 25px;
+    position: relative;
+    transition: background-color 0.3s;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Couleur lorsqu'il est ACTIF */
+.toggle-input:checked + .toggle-label-button {
+    background-color: #28a745; /* Vert pour Actif */
+}
+
+/* Couleur lorsqu'il est DÉSACTIVÉ */
+.toggle-label-button[aria-checked="false"] {
+    background-color: #dc3545; /* Rouge pour Désactivé */
+}
+
+
+/* La "piste" contenant les textes Actif/Désactivé */
+.toggle-track {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 25px;
+    overflow: hidden;
+    font-weight: 700;
+    color: white; /* Couleur par défaut (sera surchargée) */
+}
+
+/* Texte à l'intérieur de la bascule */
+.toggle-text {
+    position: absolute;
+    height: 100%;
+    line-height: 40px; /* Centre le texte verticalement */
+    padding: 0 15px;
+    text-align: center;
+    font-size: 0.9rem;
+    color: white;
+    transition: opacity 0.3s;
+}
+
+.active-text {
+    right: 0;
+    opacity: 0; /* Caché par défaut */
+}
+
+.inactive-text {
+    left: 0;
+    opacity: 1; /* Visible par défaut */
+}
+
+/* La pastille de l'interrupteur */
+.toggle-thumb {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 32px;
+    height: 32px;
+    background-color: white;
+    border-radius: 50%;
+    transition: transform 0.3s, background-color 0.3s;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* Déplacement et état lors de l'activation */
+.toggle-input:checked + .toggle-label-button .toggle-thumb {
+    transform: translateX(90px); /* 130px - 4px (padding) - 32px (thumb) = 94px. Ajustez au besoin */
+    background-color: white;
+}
+
+.toggle-input:checked + .toggle-label-button .active-text {
+    opacity: 1; /* Rendre le texte ACTIF visible */
+}
+
+.toggle-input:checked + .toggle-label-button .inactive-text {
+    opacity: 0; /* Cacher le texte DÉSACTIVÉ */
+}
+
+/* Message d'état actuel */
+.current-status-message {
+    font-size: 0.9rem;
+    color: #6c757d;
+}
+
+.active-status {
+    font-weight: 700;
+    color: #28a745;
+}
+
+.inactive-status {
+    font-weight: 700;
+    color: #dc3545;
+}

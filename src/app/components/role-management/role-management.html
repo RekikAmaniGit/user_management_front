@@ -1,0 +1,123 @@
+<div class="role-management-container">
+
+    <h1 class="page-title"><i class="fas fa-user-shield"></i> Gestion des Rôles et Permissions</h1>
+
+    <div class="action-bar">
+        <button class="btn btn-primary create-btn" (click)="createRole()">
+            <i class="fas fa-plus"></i> Créer un Nouveau Rôle
+        </button>
+    </div>
+
+    <hr class="section-divider">
+
+    <div class="role-list-card">
+        <div *ngIf="loading" class="loading-state">
+            <i class="fas fa-spinner fa-spin"></i> Chargement des rôles...
+        </div>
+
+        <table *ngIf="(roles$ | async) as roles; else noRoles" class="roles-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nom du Rôle</th>
+                    <th>Description</th>
+                    <th>Permissions (#)</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let role of roles">
+                    <td>{{ role.id }}</td>
+                    <td class="role-name-cell">{{ role.name }}</td>
+                    <td>{{ role.description || '—' }}</td>
+                    <td><span class="permission-count-tag">{{ role.permissions.length }}</span></td>
+                    <td class="action-cell">
+                        <button class="btn btn-sm btn-info" (click)="editRole(role)" title="Éditer les permissions">
+                            <i class="fas fa-pen"></i> Modifier
+                        </button>
+                        <button class="btn btn-sm btn-danger" (click)="deleteRole(role)" title="Supprimer le rôle">
+                            <i class="fas fa-trash-alt"></i> Supprimer
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <ng-template #noRoles>
+            <div *ngIf="!loading" class="empty-state">
+                <i class="fas fa-exclamation-triangle"></i> Aucun rôle trouvé.
+            </div>
+        </ng-template>
+    </div>
+
+</div>
+
+
+<div class="edit-panel-overlay" [class.open]="isEditPanelOpen" (click)="closeEditPanel()">
+    <div class="edit-panel" [class.open]="isEditPanelOpen" (click)="$event.stopPropagation()">
+        
+        <div class="panel-header">
+            <h2>{{ currentRole && currentRole.id ? 'Modifier le Rôle' : 'Créer un Rôle' }}</h2>
+            <button class="close-btn" (click)="closeEditPanel()" title="Fermer">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="panel-body">
+            <div class="form-group">
+                <label for="roleName">Nom du Rôle *</label>
+                <input type="text" id="roleName" [(ngModel)]="tempRoleName" class="form-control" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="roleDescription">Description</label>
+                <textarea id="roleDescription" [(ngModel)]="tempRoleDescription" class="form-control"></textarea>
+            </div>
+
+            <h3 class="permissions-title"><i class="fas fa-shield-alt"></i> Permissions du Rôle</h3>
+
+            <div class="permission-modules-container">
+                <div *ngFor="let module of permissionModules" class="permission-module-card">
+                    
+                    <div class="module-header">
+                        <label class="module-checkbox-label">
+                            <input
+                                type="checkbox"
+                                [checked]="isModuleChecked(module.permissions)"
+                                [indeterminate]="isModuleIndeterminate(module.permissions)"
+                                (change)="toggleModule($event, module.permissions)"
+                            >
+                            <span class="module-name">{{ module.name }}</span>
+                        </label>
+                    </div>
+
+                    <div class="module-permissions-list">
+                        <label *ngFor="let permission of module.permissions" class="permission-item">
+                            <input
+                                type="checkbox"
+                                [checked]="isPermissionChecked(permission)"
+                                (change)="togglePermission($event, permission)"
+                            >
+                            <span>{{ permission }}</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="panel-footer">
+            <button class="btn btn-secondary" (click)="closeEditPanel()" [disabled]="saving">Annuler</button>
+            <button 
+                class="btn btn-success" 
+                (click)="saveRole()" 
+                [disabled]="saving || !tempRoleName"
+            >
+                <i class="fas fa-save" *ngIf="!saving"></i>
+                <i class="fas fa-spinner fa-spin" *ngIf="saving"></i>
+                {{ currentRole && currentRole.id ? 'Enregistrer les Modifications' : 'Créer le Rôle' }}
+            </button>
+        </div>
+
+    </div>
+</div>

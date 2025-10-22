@@ -1,0 +1,135 @@
+<hr class="section-divider">
+
+<div class="section performance-section">
+    <h4 class="section-title"><i class="fas fa-chart-line section-icon"></i> Évaluation de Performance</h4>
+    
+    <div class="tabs-container">
+        <div class="tabs-header">
+            <button 
+                type="button" 
+                class="tab-button" 
+                [ngClass]="{'active': activeTab === 'history'}" 
+                (click)="activeTab = 'history'"
+            >
+                <i class="fas fa-list-alt"></i> Historique des Évaluations
+            </button>
+            <button 
+                type="button" 
+                class="tab-button" 
+                [ngClass]="{'active': activeTab === 'new'}" 
+                (click)="activeTab = 'new'"
+                *ngIf="userHasPermissionToEvaluate" >
+                <i class="fas fa-plus-circle"></i> Ajouter une Évaluation
+            </button>
+        </div>
+
+        <div class="tab-content" *ngIf="activeTab === 'history'">
+            <div *ngIf="employeeEvaluations && employeeEvaluations.length > 0; else noEvaluations">
+                <table class="evaluation-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Évaluateur</th>
+                            <th>Note Globale</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let eval of employeeEvaluations">
+                            <td>{{ eval.date | date: 'dd/MM/yyyy' }}</td>
+                            <td>{{ eval.evaluatorName }}</td>
+                            <td [ngClass]="getScoreClass(eval.overallScore)">
+                                {{ eval.overallScore }} / 5.0
+                            </td>
+                            <td>
+                                <span class="status-badge" [ngClass]="eval.status | lowercase">{{ eval.status }}</span>
+                            </td>
+                            <td>
+                                <button class="btn btn-sm btn-info" (click)="viewEvaluation(eval.id)" title="Voir le détail">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn btn-sm btn-danger" (click)="deleteEvaluation(eval.id)" *ngIf="eval.status === 'Draft'" title="Supprimer">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <ng-template #noEvaluations>
+                <div class="alert alert-info no-eval-message">
+                    <i class="fas fa-info-circle"></i> Aucune évaluation de performance trouvée pour cet employé.
+                </div>
+            </ng-template>
+        </div>
+
+        <div class="tab-content" *ngIf="activeTab === 'new'">
+            <form (ngSubmit)="submitNewEvaluation()">
+                <div class="detail-grid">
+                    <div class="form-group-item">
+                        <label for="evalDate">Date de l'évaluation</label>
+                        <input type="date" [(ngModel)]="newEvaluation.date" name="evalDate" class="form-control" required>
+                    </div>
+                    <div class="form-group-item">
+                        <label for="evalPeriod">Période évaluée</label>
+                        <select [(ngModel)]="newEvaluation.period" name="evalPeriod" class="form-control" required>
+                            <option value="Annuel">Annuel</option>
+                            <option value="Semestriel">Semestriel</option>
+                            <option value="Trimestriel">Trimestriel</option>
+                        </select>
+                    </div>
+                </div>
+
+                <h5 class="criteria-title"><i class="fas fa-tasks"></i> Évaluation des Critères</h5>
+                <div class="criteria-grid">
+                    <div *ngFor="let criterion of evaluationCriteria" class="criterion-item">
+                        <label>{{ criterion.name }}</label>
+                        <div class="rating-group">
+                            <input 
+                                type="number" 
+                                min="1" 
+                                max="5" 
+                                [(ngModel)]="criterion.score" 
+                                name="score_{{criterion.id}}" 
+                                class="form-control score-input" 
+                                placeholder="Note (1-5)"
+                            >
+                            <select 
+                                [(ngModel)]="criterion.level" 
+                                name="level_{{criterion.id}}" 
+                                class="form-control level-select"
+                            >
+                                <option value="1">1 - Insuffisant</option>
+                                <option value="2">2 - Nécessite amélioration</option>
+                                <option value="3">3 - Conforme aux attentes</option>
+                                <option value="4">4 - Dépasse les attentes</option>
+                                <option value="5">5 - Exceptionnel</option>
+                            </select>
+                        </div>
+                        <textarea 
+                            [(ngModel)]="criterion.comment" 
+                            name="comment_{{criterion.id}}" 
+                            class="form-control mt-2" 
+                            placeholder="Commentaires spécifiques..."
+                        ></textarea>
+                    </div>
+                </div>
+
+                <div class="form-group-item full-width mt-4">
+                    <label for="generalComment">Commentaire Général de l'Évaluateur</label>
+                    <textarea [(ngModel)]="newEvaluation.generalComment" name="generalComment" class="form-control" rows="4" placeholder="Résumé des forces et des axes d'amélioration."></textarea>
+                </div>
+
+                <div class="form-actions mt-4 justify-content-start">
+                    <button type="submit" class="btn btn-primary mr-2" [disabled]="!isNewEvaluationValid()">
+                        <i class="fas fa-check"></i> Enregistrer
+                    </button>
+                    <button type="button" class="btn btn-secondary" (click)="activeTab = 'history'">
+                        <i class="fas fa-undo"></i> Annuler
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

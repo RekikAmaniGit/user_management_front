@@ -1,0 +1,336 @@
+
+
+/* ---------------------------------------------------- */
+/* --- Optimisations Ergonomiques & Accessibilité --- */
+/* ---------------------------------------------------- */
+
+:host {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    background-color: #f4f7f6;
+    padding: 20px 0;
+}
+
+/* --- Conteneur Principal --- */
+.user-details-container {
+    /* Marge supérieure réduite sur mobile pour une meilleure visibilité immédiate */
+    margin: 0px auto 0px auto; 
+    width: 100%;
+    max-width: 1000px; /* Légèrement plus large pour les grandes sections */
+    display: flex;
+    justify-content: center;
+    padding: 0 20px; /* Padding latéral pour les petits écrans */
+    background-color: transparent; /* Le conteneur ne doit pas avoir de couleur de fond */
+}
+
+/* --- Carte de Formulaire --- */
+.user-details-card {
+    background-color: #ffffff;
+    position: relative;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.03); /* Ombre douce + contour subtil */
+    padding: 40px;
+    width: 100%;
+}
+
+/* --- Titre et Bouton de Retour (Clair et Accessible) --- */
+.back-button {
+    /* Reste absolu, mais ajusté à l'intérieur du conteneur de carte */
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    background: #f0f0f0; /* Fond léger pour le contraste */
+    border: 1px solid #e0e6ed;
+    color: #333; /* Couleur plus contrastée */
+    font-size: 1.2rem;
+    padding: 8px;
+    line-height: 1;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.back-button:hover {
+    color: #1abc9c;
+    background-color: #e9f5ff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transform: translateY(-1px);
+}
+
+.form-title {
+    /* Réaligner le titre si le bouton de retour est là pour éviter le chevauchement */
+    text-align: center;
+    padding-top: 10px; /* Espace pour le bouton de retour */
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #333;
+    margin-bottom: 35px;
+    border-bottom: 3px solid #f0f0f0;
+    padding-bottom: 10px;
+}
+
+/* --- En-tête du Profil (Photo/Nom) --- */
+.profile-header {
+    /* La photo de profil en haut est vitale, on la met en évidence */
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    margin-bottom: 30px;
+    background-color: #f8f9fa;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); /* Légère ombre pour le détacher */
+}
+
+.user-photo {
+    border: 5px solid #1abc9c;
+    width: 100px; /* Un peu plus grand */
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 25px;
+    box-shadow: 0 0 0 4px rgba(26, 188, 156, 0.2), 0 2px 4px rgba(0, 0, 0, 0.1); /* Halo + ombre */
+}
+
+.user-name {
+    font-size: 2rem; /* Augmenté pour la clarté */
+    font-weight: 700;
+    margin: 0;
+    color: #333;
+}
+
+/* --- Sections et Grille de Détails --- */
+.section {
+    margin-bottom: 35px;
+    padding: 10px 0;
+}
+
+.section-title {
+    color: #1abc9c;
+    margin-bottom: 25px; /* Plus d'espace sous le titre de section */
+    font-size: 1.1rem;
+    font-weight: 700;
+    border-left: 5px solid #1abc9c; /* Ligne d'accentuation plus visible */
+    padding-left: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background-color: #fcfcfc;
+    padding-top: 5px;
+    padding-bottom: 5px;
+}
+
+.detail-grid {
+    display: grid;
+    /* Optimisé : 2 colonnes par défaut, minimum de 300px pour chaque champ */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px; /* Plus d'espace entre les champs pour la lisibilité */
+}
+
+/* --- Style des Champs de Formulaire (Clarté et Focus) --- */
+.form-group-item label {
+    font-weight: 600;
+    color: #333; /* Noir pour la lisibilité */
+    margin-bottom: 6px;
+    font-size: 1rem; /* Taille standard */
+}
+
+.form-control {
+    padding: 14px 15px; /* Plus de padding pour les zones de clic/touch */
+    border: 1px solid #dcdcdc;
+    border-radius: 10px; /* Coins plus doux */
+    background-color: #ffffff;
+    font-size: 1rem;
+    box-sizing: border-box; /* Essentiel pour la réactivité */
+}
+
+.form-control:focus {
+    border-color: #1abc9c;
+    /* Ombre de focus plus nette */
+    box-shadow: 0 0 0 3px rgba(26, 188, 156, 0.3); 
+    background-color: #ffffff;
+    outline: 0;
+}
+
+/* Input désactivé (ID) - Rendu plus discret mais lisible */
+.read-only-input {
+    background-color: #eef2f5 !important;
+    cursor: default;
+    border: 1px dashed #ced4da;
+    color: #6c757d;
+    box-shadow: none;
+}
+
+/* --- Bouton d'Action --- */
+.form-actions {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #e0e6ed;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.primary-action-btn {
+    /* Style conservé car il est déjà bon */
+    padding: 14px 30px; /* Bouton plus grand et plus facile à cliquer */
+    border-radius: 10px;
+    font-size: 1.15rem;
+}
+
+/* --- Upload de Photo (Révision UX) --- */
+.photo-upload-container {
+    align-items: center;
+    gap: 30px;
+    padding: 25px;
+    border: 2px dashed #dcdcdc;
+    border-radius: 12px;
+    background-color: #fcfcfc;
+}
+
+.upload-controls {
+    /* S'assure que les boutons sont clairement séparés des infos */
+    justify-content: space-between;
+}
+
+.upload-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px; /* Séparation des infos */
+}
+
+.upload-btn, .cancel-btn {
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    flex-grow: 1; /* Remplissent l'espace disponible */
+    max-width: 200px; /* Limite la taille sur grand écran */
+    justify-content: center;
+}
+
+/* --- Gestion des Rôles (ListBox Simulation) --- */
+.roles-permissions-group {
+    /* Conserve la pleine largeur sur tous les appareils */
+    grid-column: 1 / -1; 
+}
+
+.roles-chips-container {
+    padding: 15px;
+    min-height: 80px; /* Plus d'espace, plus facile de voir et cliquer */
+    background-color: #f8f8f8; /* Fond plus clair */
+}
+
+.role-chip {
+    background-color: #1abc9c;
+    padding: 8px 15px; /* Puces plus grandes pour la zone de clic */
+    border-radius: 30px;
+    font-size: 0.9rem;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: transform 0.1s;
+}
+
+.role-chip:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+}
+
+.remove-chip-btn {
+    font-size: 1rem; /* Bouton de suppression plus visible */
+    margin-left: 10px;
+}
+
+/* --- Amélioration ListBox (simulée) pour l'ajout de rôle --- */
+
+/* Ajout d'une ListBox visuellement claire (si c'est un <select multiple> ou un composant simulé) */
+.listbox-role-select {
+    width: 100%;
+    padding: 10px 15px;
+    border: 1px solid #dcdcdc;
+    border-radius: 8px;
+    background-color: #ffffff;
+    font-size: 1rem;
+    min-height: 100px; /* Taille suffisante pour une ListBox */
+    resize: vertical;
+    appearance: none; /* Supprime le style natif */
+}
+
+.listbox-role-select:focus {
+    border-color: #1abc9c;
+    box-shadow: 0 0 0 3px rgba(26, 188, 156, 0.3);
+    outline: 0;
+}
+
+.roles-add-and-view-container {
+    /* S'assure que la grille des rôles/permissions reste lisible sur desktop */
+    grid-template-columns: 2fr 1fr; /* Donne plus d'espace à l'ajout de rôle/la liste des rôles */
+    gap: 40px;
+}
+
+.add-role-box {
+    padding: 20px; /* Plus d'espace intérieur */
+    border: 1px solid #e0e6ed;
+}
+
+.add-role-btn {
+    padding: 12px 18px; /* Plus facile à cliquer */
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+/* --- Responsive (Ajustements Mobile) --- */
+@media (max-width: 768px) {
+    .user-details-container {
+        padding: 0 10px; /* Moins de padding sur les côtés */
+    }
+
+    .user-details-card {
+        padding: px;
+        margin: 10px auto;
+    }
+
+    .form-title {
+        font-size: 1.8rem;
+    }
+
+    .profile-header {
+        /* Mobile: Centré et plus compact */
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .user-photo {
+        margin-right: 0;
+        margin-bottom: 15px;
+    }
+
+    .detail-grid {
+        /* Une seule colonne sur mobile pour tous les champs */
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .roles-add-and-view-container {
+        /* Les sections de rôle et de permissions passent en colonne */
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .photo-upload-container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .upload-buttons {
+        /* Les boutons prennent toute la largeur sur mobile */
+        width: 100%;
+        justify-content: stretch;
+    }
+
+    .upload-btn, .cancel-btn {
+        max-width: none;
+        flex-grow: 1;
+    }
+
+    .primary-action-btn {
+        width: 100%;
+    }
+}
+

@@ -1,0 +1,265 @@
+        <p-toolbar styleClass="mb-6">
+            <ng-template #start>
+                <p-button label="New" icon="pi pi-plus" severity="secondary" class="mr-2" (onClick)="openNew()" />
+                <p-button severity="secondary" label="Delete" icon="pi pi-trash" outlined (onClick)="deleteSelectedUsers()" [disabled]="!selectedUsers || !selectedUsers.length" />
+            </ng-template>
+
+            <ng-template #end>
+                <p-button label="Export" icon="pi pi-upload" severity="secondary" (onClick)="exportCSV()" />
+            </ng-template>
+        </p-toolbar>
+
+    <p-table 
+        #dt
+        [value]="listUsers()"
+        [rows]="thePageSize"
+        [paginator]="true"
+        [totalRecords]="theTotalElements"
+        [lazy]="true"
+        (onLazyLoad)="onPageChange($event)"
+        [globalFilterFields]="['username', 'firstName', 'lastName', 'email', 'companyName', 'position', 'grade']"
+        [rowHover]="true"
+        dataKey="id"
+        [(selection)]="selectedUsers"
+        currentPageReportTemplate="Showing {first} to {last} of {totalRecords} users"
+        [showCurrentPageReport]="true"
+        [rowsPerPageOptions]="[10, 20, 30]"
+        [columns]="cols"
+        [tableStyle]="{ 'min-width': '75rem' }"
+    >
+        <ng-template pTemplate="caption">
+            <div class="flex items-center justify-between">
+                <h5 class="m-0">Gestion Utilisateurs</h5>
+                <p-iconfield>
+                    <p-inputicon styleClass="pi pi-search" />
+                    <input pInputText type="text" (input)="onGlobalFilter(dt, $event)" placeholder="Search..." />
+                </p-iconfield>
+            </div>
+        </ng-template>
+        
+        <ng-template pTemplate="header">
+            <tr>
+                <th style="width: 3rem;">
+                    <p-tableHeaderCheckbox />
+                </th>
+                <th style="min-width: 16rem">Matricule</th>
+                 <th pSortableColumn="firstName" style="min-width: 16rem">
+                    Nom
+                    <p-sortIcon field="firstName" />
+                </th>
+                <th>Image</th>
+               
+                <th pSortableColumn="position" style="min-width: 8rem">
+                    Position
+                    <p-sortIcon field="position" />
+                </th>
+
+                <th pSortableColumn="isActive" style="min-width: 10rem;">
+                    Active
+                    <p-sortIcon field="isActive" />
+                </th>
+                 <th pSortableColumn="rating" style="min-width: 12rem">
+                        Note
+                        <p-sortIcon field="rating" />
+                    </th>
+                <th pSortableColumn="grade" style="min-width: 12rem">
+                    Grade
+                    <p-sortIcon field="grade" />
+                </th>
+                <th style="min-width: 8rem;"></th>
+            </tr>
+        </ng-template>
+
+        <ng-template pTemplate="body" let-user>
+            <tr>
+                <td style="width: 3rem; ">
+                    <p-tableCheckbox [value]="user" />
+                </td>
+                <td  style="min-width: 12rem">{{ user.id }}</td>
+                <td  style="min-width: 16rem">{{ user.firstName }} {{ user.lastName }}</td>
+                <td>
+                    <img [src]="user.photoUrl" [alt]="user.firstName + user.lastName" style="width: 64px" class="rounded" />
+                </td>
+                <td>{{ user.position }}</td>
+
+                <td style="text-align: center;">
+                    <i 
+                        [ngClass]="{ 
+                            'pi pi-check-circle text-green-500': user.isActive, 
+                            'pi pi-times-circle text-red-500': !user.isActive 
+                        }" 
+                        style="font-size: 1.5rem;"
+                    ></i>
+                </td>
+                <td>
+                        <p-rating [(ngModel)]="note" [readonly]="true" />
+                    </td>
+                <td>
+                    <p-tag [value]="user.grade" [severity]="getGrade(user.grade)" />
+                </td>
+                <td>
+                    <p-button icon="pi pi-pencil" [rounded]="true" [outlined]="true" (click)="editUser(user)" pTooltip="Edit" tooltipPosition="top" />
+                    <p-button icon="pi pi-trash" severity="danger" [rounded]="true" [outlined]="true" (click)="deleteUser(user)" pTooltip="Delete" tooltipPosition="top" />
+                </td>
+            </tr>
+        </ng-template>
+
+        <ng-template pTemplate="emptymessage">
+            <tr>
+                <td [attr.colspan]="10">No users found.</td>
+            </tr>
+        </ng-template>
+
+    </p-table>
+
+<p-dialog [(visible)]="userDialog" [style]="{ width: '80vw', 'max-width': '950px' }" [baseZIndex]="10000" [modal]="true" (onHide)="hideDialog()" header="Mise à jour de l'utilisateur">
+
+    <p-button 
+        icon="pi pi-arrow-left" 
+        (click)="hideDialog()" 
+        title="Retour à la liste des utilisateurs"
+        styleClass="p-button-rounded p-button-text p-button-plain absolute top-0 left-0 ml-3 z-10 back-button"
+    />
+    
+    <ng-template pTemplate="content">
+        <div class="user-details-container">
+            <div class="user-details-card">
+               <div class="profile-header flex align-items-center mb-5 border-bottom pb-3">
+                    <img
+                        [src]="user.photoUrl || 'assets/images/default-profile.png'"
+                        [alt]="(user.firstName || '') + ' ' + (user.lastName || '')"
+                        class="user-photo rounded-circle shadow-4 mr-4"
+                        style="width: 90px; height: 90px; object-fit: cover;"
+                    >
+                    <div>
+                        <h3 class="user-name text-xl font-semibold m-0">{{ user.firstName }} {{ user.lastName }}</h3>
+                        <p class="user-position text-sm text-500 m-0">{{ user.position || 'Non spécifié' }}</p>
+                    </div>
+                </div>
+                <div class="details-body p-fluid">
+                    
+                    <div class="section">
+                        <h4 class="section-title text-lg font-bold mb-3 flex align-items-center">
+                            <i class="pi pi-image section-icon mr-2"></i> Photo de Profil
+                        </h4>
+                        <div class="p-grid grid">
+                            <div class="col-1">
+
+<p-fileupload name="demo[]" (onUpload)="onUpload($event)" [multiple]="true" accept="image/*" maxFileSize="1000000" mode="advanced" url="https://www.primefaces.org/cdn/api/upload.php">
+                        <ng-template #empty>
+                            <div>Drag and drop files to here to upload.</div>
+                        </ng-template>
+                    </p-fileupload>
+                             </div>
+                        </div>
+                    </div>
+                    
+                    <p-divider />
+
+                    <div class="section">
+                        <h4 class="section-title text-lg font-bold mb-3 flex align-items-center">
+                            <i class="pi pi-id-card section-icon mr-2"></i> Informations Personnelles & Contact
+                        </h4>
+                        <div class="grid p-fluid">
+                            <div class="field col-12 md:col-1 mb-4">
+                                <label for="firstName" class="block font-medium mb-2">Prénom</label>
+                                <input type="text" pInputText id="firstName" [(ngModel)]="user.firstName" required autofocus class="form-control" />
+                                <small class="p-error" *ngIf="submitted && !user.firstName">Le prénom est requis.</small>
+                            </div>
+                            <div class="field col-12 md:col-6 mb-4">
+                                <label for="lastName" class="block font-medium mb-2">Nom</label>
+                                <input type="text" pInputText id="lastName" [(ngModel)]="user.lastName" required class="form-control" />
+                                <small class="p-error" *ngIf="submitted && !user.lastName">Le nom est requis.</small>
+                            </div>
+                            <div class="field col-12 md:col-1 mb-4">
+                                <label for="lastName" class="block font-medium mb-2">Matricule</label>
+                                <input type="text" pInputText id="lastName" [(ngModel)]="user.lastName" required class="form-control" />
+                                <small class="p-error" *ngIf="submitted && !user.lastName">Le nom est requis.</small>
+                            </div>
+                            <div class="field col-12 md:col-6 mb-4">
+                                <label for="username" class="block font-medium mb-2">Nom d'utilisateur</label>
+                                <input type="text" pInputText id="username" [(ngModel)]="user.username" required class="form-control" />
+                                <small class="p-error" *ngIf="submitted && !user.username">Le nom d'utilisateur est requis.</small>
+                            </div>
+                            <div class="field col-1 md:col-1 mb-4">
+                                <label for="phoneNumber" class="block font-medium mb-2">Numéro de téléphone</label>
+                                <input type="text" pInputText id="phoneNumber" [(ngModel)]="user.phoneNumber" class="form-control" />
+                            </div>
+                            <div class="field col-12 md:col-6 mb-4">
+                                <label for="email" class="block font-medium mb-2">Email</label>
+                                <input type="email" pInputText id="email" [(ngModel)]="user.email" required class="form-control" />
+                                <small class="p-error" *ngIf="submitted && !user.email">L'email est requis.</small>
+                            </div>
+                            <div class="field col-12 md:col-1 mb-4">
+                                <label for="country" class="block font-medium mb-2">Pays</label>
+                                <input type="text" pInputText id="country" [(ngModel)]="user.country" class="form-control" />
+                            </div>
+                            <div class="field col-12 md:col-6 mb-4">
+                                <label for="password" class="block font-medium mb-2">Mot de passe</label>
+                                <input type="password" pInputText id="password" [(ngModel)]="user.password" [required]="!user.id" class="form-control" />
+                                <small class="p-error" *ngIf="submitted && !user.password && !user.id">Mot de passe requis pour un nouvel utilisateur.</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p-divider />
+
+                    <div class="section">
+                        <h4 class="section-title text-lg font-bold mb-3 flex align-items-center">
+                            <i class="pi pi-briefcase section-icon mr-2"></i> Informations Professionnelles
+                        </h4>
+                        <div class="grid p-fluid">
+                            <div class="field col-12 md:col-1 mb-4">
+                                <label for="companyName" class="block font-medium mb-2">Nom de l'entreprise</label>
+                                <input type="text" pInputText id="companyName" [(ngModel)]="user.companyName" class="form-control" />
+                            </div>
+                            <div class="field col-12 md:col-6 mb-4">
+                                <label for="position" class="block font-medium mb-2">Poste</label>
+                                <input type="text" pInputText id="position" [(ngModel)]="user.position" class="form-control" />
+                            </div>
+                            <div class="field col-12 md:col-1 mb-4">
+                                <label for="grade" class="block font-medium mb-2">Grade</label>
+                                <p-select 
+  [(ngModel)]="user.grade" 
+  [options]="statuses" 
+  optionLabel="label" 
+  optionValue="value" 
+  placeholder="Sélectionnez un grade" 
+  class="custom-grade-select"
+/>
+                                <small class="p-error" *ngIf="submitted && !user.grade">Le grade est requis.</small>
+                            </div>
+                            <div class="field col-12 md:col-6 mb-4">
+                                <label for="hireDate" class="block font-medium mb-2">Date d'embauche</label>
+                                <input type="date" pInputText id="hireDate" [(ngModel)]="user.hireDate" class="form-control" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <p-divider />
+
+                    <div class="section account-management-section">
+                        <h4 class="section-title text-lg font-bold mb-3 flex align-items-center">
+                            <i class="pi pi-cog section-icon mr-2"></i> Gestion du Compte
+                        </h4>
+                        <div class="status-toggle-container">
+                            <label class="block font-medium">Statut du Compte</label>
+                            <div class="toggle-switch-wrapper">
+                                <p-radioButton name="active" [value]="true" [(ngModel)]="user.isActive" label="Active" class="mr-3" />
+                                <p-radioButton name="active" [value]="false" [(ngModel)]="user.isActive" label="Inactive" />
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </ng-template>
+
+    <ng-template pTemplate="footer">
+        <p-button label="Annuler" icon="pi pi-times" severity="secondary" (click)="hideDialog()" class="p-button-outlined" />
+        <p-button label="Sauvegarder" icon="pi pi-check" (click)="saveUser()" styleClass="primary-action-btn" />
+    </ng-template>
+</p-dialog>
+
+<p-confirmDialog [style]="{ width: '450px' }" />
